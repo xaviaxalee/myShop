@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline - ShopMobile</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif;background:#f8f8f8;color:#1f2937}
+ header{background:#004E89;color:#fff;padding:20px 16px}
+ header,main{padding-left:max(16px,calc(50% - 500px));padding-right:max(16px,calc(50% - 500px))}
+ h1{margin:0 0 4px;font-size:1.4rem} header p{margin:0 0 12px}
+ button{background:#FF6B35;color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:600}
+ main{padding-top:16px;padding-bottom:32px}
+ input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+ ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ li{background:#fff;border-radius:12px;padding:10px} li img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+ li p{margin:6px 0 0;font-size:.9rem} li strong{color:#c2410c}
+</style>
+</head>
+<body>
+<header>
+ <h1>You are offline</h1>
+ <p id="note">Browse the products saved on this device. Prices may have changed, and ordering needs a connection.</p>
+ <button onclick="location.reload()">Try again</button>
+</header>
+<main>
+ <input type="search" id="q" placeholder="Search saved products" aria-label="Search saved products">
+ <ul id="list"></ul>
+</main>
+<script>
+const money = v => '₦' + Number(v).toLocaleString('en-NG');
+const list = document.getElementById('list');
+let products = [];
+function draw() {
+    const term = document.getElementById('q').value.toLowerCase();
+    list.textContent = '';
+    for (const p of products.filter(p => (p.name + ' ' + p.category).toLowerCase().includes(term))) {
+        const li = document.createElement('li'), img = new Image(), name = document.createElement('p'), price = document.createElement('p'), b = document.createElement('strong');
+        img.src = 'assets/uploads/products/' + encodeURIComponent(p.image);
+        img.alt = '';
+        name.textContent = p.name;
+        b.textContent = money(p.sale_price || p.price);
+        price.append(b);
+        li.append(img, name, price);
+        list.append(li);
+    }
+    if (!list.children.length) list.textContent = products.length ? 'No saved product matches.' : 'No products are saved yet. Open the shop once while online.';
+}
+caches.match('includes/ajax.php?action=get_products')
+    .then(r => r ? r.json() : { products: [] })
+    .then(d => { products = d.products || []; draw(); });
+document.getElementById('q').addEventListener('input', draw);
+addEventListener('online', () => location.reload());
+</script>
+</body>
+</html>

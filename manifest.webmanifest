@@ -1,0 +1,14 @@
+{ "name": "ShopMobile", "short_name": "ShopMobile",
+  "description": "Shop electronics, fashion, beauty and more.",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#ffffff", "theme_color": "#FF6B35",
+  "icons": [
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "My cart", "url": "pages/cart.php"},
+    {"name": "My orders", "url": "pages/orders.php"}
+  ]
+}

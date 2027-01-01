@@ -1,0 +1,182 @@
+/* Mobile App Styles */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E0;
+    border-radius: 2px;
+}
+
+/* Smooth Scrolling */
+.scroll-smooth {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Horizontal Scroll Container */
+.horizontal-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.horizontal-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Product Card Hover */
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:active {
+    transform: scale(0.98);
+}
+
+/* Toast Animation */
+.toast-show {
+    transform: translateY(0) !important;
+}
+
+/* Loading Skeleton */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Carousel Dots */
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #CBD5E0;
+    transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+    background: #FF6B35;
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* Popup Overlay */
+.popup-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Button Hover Effects */
+.btn-primary {
+    background: #FF6B35;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+    background: #E55A2B;
+}
+
+/* Quantity Selector */
+.quantity-btn {
+    transition: all 0.2s ease;
+}
+
+.quantity-btn:active {
+    transform: scale(0.9);
+}
+
+/* Safe Area for iPhone */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .app-container {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Popup Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Cart icon bounce animation */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-bounce {
+    animation: bounce 0.5s ease;
+}
+
+/* Notification badge pulse */
+@keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.notification-badge {
+    animation: badgePulse 2s infinite;
+}
+/* Responsive layout */
+img { max-width: 100%; }
+.shell { max-width: 1200px; margin: 0 auto; }
+.hero-slide { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 1rem; padding: 1.25rem 3rem; height: 100%; color: #fff; }
+.hero-slide img { justify-self: center; height: 150px; width: 150px; object-fit: cover; border-radius: 1rem; }
+.hero { height: 230px; }
+@media (min-width: 768px) {
+  main { max-width: 1200px; margin: 0 auto; padding-bottom: 3rem; }
+  body:not([data-page="index"]) main { max-width: 760px; }
+  body[data-page="product"] main, body[data-page="cart"] main, body[data-page="products"] main, body[data-page="dashboard"] main { max-width: 1100px; }
+  .hero { height: 360px; margin: 1rem; border-radius: 1.25rem; }
+  .hero-slide { padding: 2rem 5rem; }
+  .hero-slide h2 { font-size: 2.5rem; line-height: 1.15; }
+  .hero-slide img { height: 280px; width: 280px; }
+  #productsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  body[data-page="cart"] main { display: grid; grid-template-columns: 1fr 340px; gap: 0 1rem; align-items: start; }
+  body[data-page="cart"] main > :first-child { grid-column: 1 / -1; }
+  body[data-page="product"] .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  body[data-page="product"] .product-layout > div:first-child img { height: 460px; border-radius: 1rem; }
+}
+
+/* Install banner and offline notice */
+#installBar { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 45; display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #111827; color: #fff; border-radius: 14px; font-size: 14px; }
+#installBar span { flex: 1; }
+#installBar button { padding: 8px 12px; border-radius: 99px; color: #fff; }
+#installBar .go { background: #FF6B35; font-weight: 600; }
+@media (min-width: 768px) { #installBar { left: auto; bottom: 20px; right: 20px; width: 420px; } }
+body.is-offline header::after { content: "You are offline. Some actions will not work."; display: block; background: #7c2d12; color: #fff; text-align: center; font-size: 13px; padding: 6px; }
